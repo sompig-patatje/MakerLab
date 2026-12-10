@@ -9,8 +9,12 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<MakerlabDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+builder.Services.AddRazorPages();
+
 var app = builder.Build();
 
-app.MapGet("/", () => "Makerlab draait!");
+app.UseStaticFiles();
+app.MapRazorPages();
+app.MapGet("/", () => Results.Redirect("/Apparaten"));
 
 app.Run();

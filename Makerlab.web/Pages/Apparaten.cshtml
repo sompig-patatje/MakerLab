@@ -1,0 +1,66 @@
+@page
+@model Makerlab.Web.Pages.ApparatenModel
+@{
+    ViewData["Title"] = "Apparaten";
+}
+
+<h1>Makerlab Apparaten</h1>
+
+<h2>Nieuw apparaat toevoegen</h2>
+<form method="post">
+    <div>
+        <label asp-for="NieuwApparaat.Naam"></label><br />
+        <input asp-for="NieuwApparaat.Naam" placeholder="bijv. Prusa MK4" />
+        <span asp-validation-for="NieuwApparaat.Naam"></span>
+    </div>
+    <div>
+        <label asp-for="NieuwApparaat.Type"></label><br />
+        <input asp-for="NieuwApparaat.Type" placeholder="bijv. 3D-printer" />
+    </div>
+    <div>
+        <label asp-for="NieuwApparaat.Locatie"></label><br />
+        <input asp-for="NieuwApparaat.Locatie" placeholder="bijv. Werkbank 2" />
+    </div>
+    <div>
+        <label asp-for="NieuwApparaat.Status"></label><br />
+        <select asp-for="NieuwApparaat.Status">
+            <option value="Beschikbaar">Beschikbaar</option>
+            <option value="In gebruik">In gebruik</option>
+            <option value="In onderhoud">In onderhoud</option>
+        </select>
+    </div>
+    <br />
+    <button type="submit">Opslaan</button>
+</form>
+
+<hr />
+
+<h2>Overzicht</h2>
+@if (Model.Apparaten.Count == 0)
+{
+    <p>Er staan nog geen apparaten in de database.</p>
+}
+else
+{
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Naam</th>
+                <th>Type</th>
+                <th>Locatie</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var apparaat in Model.Apparaten)
+            {
+                <tr>
+                    <td>@apparaat.Naam</td>
+                    <td>@apparaat.Type</td>
+                    <td>@apparaat.Locatie</td>
+                    <td>@apparaat.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
