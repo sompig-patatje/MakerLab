@@ -9,6 +9,7 @@ public class MakerlabDbContext : DbContext
     }
 
     public DbSet<Apparaat> Apparaten => Set<Apparaat>();
+    public DbSet<Gebruiker> Gebruikers => Set<Gebruiker>();
 }
 
 public class Apparaat

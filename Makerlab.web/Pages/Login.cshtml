@@ -1,0 +1,26 @@
+@page
+@model Makerlab.Web.Pages.LoginModel
+@{
+    ViewData["Title"] = "Inloggen";
+}
+
+<h1>Inloggen – Makerlab</h1>
+
+@if (!string.IsNullOrEmpty(Model.Foutmelding))
+{
+    <p style="color: red;">@Model.Foutmelding</p>
+}
+
+<form method="post">
+    <div>
+        <label for="Email">E-mailadres</label><br />
+        <input asp-for="Email" type="email" placeholder="naam@voorbeeld.nl" />
+    </div>
+    <br />
+    <div>
+        <label for="Wachtwoord">Wachtwoord</label><br />
+        <input asp-for="Wachtwoord" type="password" />
+    </div>
+    <br />
+    <button type="submit">Inloggen</button>
+</form>

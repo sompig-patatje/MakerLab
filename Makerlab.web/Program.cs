@@ -15,6 +15,7 @@ var app = builder.Build();
 
 app.UseStaticFiles();
 app.MapRazorPages();
-app.MapGet("/", () => Results.Redirect("/Apparaten"));
+app.MapGet("/", () => Results.Redirect("/Login"));
+
 
 app.Run();
